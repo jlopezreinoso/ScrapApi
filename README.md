@@ -265,7 +265,23 @@ scrapeapi/
 ├── requirements.txt
 └── .env.example
 ```
+## Configuración Windows:
+# 1. Descomprime el ZIP
+cd scrapeapi
 
+# 2. Crear entorno virtual
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # Mac/Linux
+
+# 3. Instalar dependencias
+pip install fastapi uvicorn httpx beautifulsoup4 lxml pydantic-settings redis
+
+# 4. Configurar
+cp .env.example .env
+
+# 5. Arrancar
+uvicorn app.main:app --port 8000
 ---
 
 ## 🔗 Sitios de prueba
@@ -278,3 +294,6 @@ Estos sitios son seguros para testear:
 | https://quotes.toscrape.com | Listados | ❌ Ninguna |
 | https://toscrape.com | Portal | ❌ Ninguna |
 | https://httpbin.org/html | Debug HTML | ❌ Ninguna |
+
+Realizado: Jose López Reinoso
+email: lopezq2001@yahoo.com
